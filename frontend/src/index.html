@@ -36,16 +36,15 @@
       <p><i class="dot dot-dim"></i> Waiting on a step</p>
     </div>
     <div class="honesty">
-      <p><strong>Simulated</strong> steps run in this browser and say so.</p>
-      <p><strong>On-chain</strong> steps link to a transaction from <code>config.json</code>. Simulation rejections are labeled and carry no hash.</p>
+      <p><strong>Live testnet.</strong> Balances and cases read from chain. Actions sign real transactions.</p>
+      <p>Role keys stay in this browser. Testnet only.</p>
     </div>
-    <label class="addr-label" for="addrInput">Payout address (Stellar testnet)</label>
+    <label class="addr-label" for="roleSelect">Active role wallet</label>
     <div class="addr-row">
-      <input id="addrInput" type="text" spellcheck="false" autocomplete="off"
-             placeholder="Paste G... address" aria-describedby="addrMsg">
-      <button id="addrBtn" type="button">Set</button>
+      <select id="roleSelect" aria-describedby="roleMsg"></select>
     </div>
-    <p id="addrMsg" class="addr-msg" role="status"></p>
+    <p id="roleMsg" class="addr-msg" role="status"></p>
+    <button id="resetBtn" class="rail-reset" type="button">Reset browser wallets</button>
   </div>
 </aside>
 
@@ -57,13 +56,13 @@
       <p class="screen-lede" id="screenLede"></p>
     </div>
     <div class="topbar-side">
-      <span class="stamp" id="modeStamp">DEMO SEED</span>
+      <span class="stamp" id="modeStamp">LIVE TESTNET</span>
       <p class="topbar-clock" id="topClock"></p>
     </div>
   </header>
   <section id="screen" class="screen" aria-live="polite"></section>
   <footer class="foot">
-    <p>GhostProof Proof Arena. Testnet only. The arena vault is a clone built to be drained. No live protocol funds, no real reports.</p>
+    <p>GhostProof Proof Arena. Stellar testnet. Clone vault, testnet funds, no real reports.</p>
     <p class="foot-mono" id="footContracts"></p>
   </footer>
 </main>

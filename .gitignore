@@ -22,3 +22,6 @@ keypair*.json
 __pycache__/
 *.pyc
 .DS_Store
+
+# Fresh test wallet keys, never commit
+.test-wallets/

@@ -31,7 +31,7 @@ None. Open theme, single ranking. Do not select a track that does not exist; if 
 ## Links checklist
 
 - [ ] Public repo URL: TO FILL (full source, README complete, no TO FILL rows left)
-- [x] Live demo link: https://ghostproof-sheik-s-projects1.vercel.app (Stellar testnet, labelled as testnet in first screen)
+- [x] Live demo link: https://ghostproof-arena.vercel.app (Stellar testnet, labelled as testnet in first screen)
 - [ ] Demo video, 2 minutes: TO FILL (script in docs/DEMO_SCRIPT.md)
 - [ ] Contract IDs: arena vault TO FILL, case escrow TO FILL, program pool TO FILL
 - [ ] Testnet transaction links: all 14 proof chain rows filled from README

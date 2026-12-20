@@ -1,1 +1,22 @@
-{"description":"GhostProof Proof Arena forensic workspace. Static, zero dependencies.","engines":{"node":">=18"},"name":"ghostproof-frontend","private":true,"scripts":{"build":"node scripts/build.mjs","qa":"node scripts/qa.mjs","start":"node scripts/build.mjs && node scripts/serve.mjs"},"type":"module","version":"0.1.0"}
+{
+  "description": "GhostProof Proof Arena forensic workspace. Live Stellar testnet.",
+  "engines": {
+    "node": ">=18"
+  },
+  "name": "ghostproof-frontend",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "qa": "node scripts/qa.mjs",
+    "start": "node scripts/build.mjs && node scripts/serve.mjs"
+  },
+  "type": "module",
+  "version": "0.1.0",
+  "dependencies": {
+    "@stellar/stellar-sdk": "^17.5.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1"
+  }
+}

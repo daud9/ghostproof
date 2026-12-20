@@ -1,0 +1,154 @@
+{
+  "txLog": [
+    {
+      "label": "Spam vote 2, bond slashed",
+      "hash": "0e4103b7b043a9364735d887d81639c8c153e34db77b66be2e1714b67ae592f4",
+      "status": "SUCCESS",
+      "at": 1797764265774
+    },
+    {
+      "label": "Spam vote 1",
+      "hash": "e3b41ff179b1da755f358fd4ce9494dca48447feffc9a00c84a6069c21af3d00",
+      "status": "SUCCESS",
+      "at": 1797764251358
+    },
+    {
+      "label": "Spam reject",
+      "hash": "04ffe54b4594b9fbfd93555ff78ef63af96c173268e784755681f1487dd076a1",
+      "status": "SUCCESS",
+      "at": 1797764235760
+    },
+    {
+      "label": "Spam triage",
+      "hash": "893c1b7d5e0ff724def4ca2980eeb0b2f75c7c68aaa716439263277e5b0e27d1",
+      "status": "SUCCESS",
+      "at": 1797764221861
+    },
+    {
+      "label": "Spam ack",
+      "hash": "b061e12ee3e6c87089c589c3ebc74288851f4615eb8a33521eb5d1c410c05ebb",
+      "status": "SUCCESS",
+      "at": 1797764201667
+    },
+    {
+      "label": "Spam filing",
+      "hash": "b20f7ac17d13f104a7befd92735439ae1099402ab7dfd53db8c35701bf9a78b1",
+      "status": "SUCCESS",
+      "at": 1797764186166
+    },
+    {
+      "label": "Tranche 2 payout",
+      "hash": "52a11d3a2e2e24005caf6c8313928464a9429ce26e65f7bba09ec77616ed3c98",
+      "status": "SUCCESS",
+      "at": 1797764176257
+    },
+    {
+      "label": "Patch attestation",
+      "hash": "4ba3de2ed2faf6e3e86603ae407e1395ab4b042e9c9687cfe989eb3950cab03e",
+      "status": "SUCCESS",
+      "at": 1797764167548
+    },
+    {
+      "label": "Patch replay attack",
+      "hash": "5193ba6d9cbbfc176d78bac1293a2624d26d0e423e1a2830e119bda1e04e9a3d",
+      "status": "FAILED",
+      "at": 1797764161359
+    },
+    {
+      "label": "Fund patched clone",
+      "hash": "d6dbdba741616f4e3b629c9bd61e69bc9aab38bd0a16b15a43bf50b652c7a4b3",
+      "status": "SUCCESS",
+      "at": 1797764155790
+    },
+    {
+      "label": "Tranche 1 payout",
+      "hash": "1e377bba0c7af653eae96d326296c7de6357c5f8dc7fc45f3c2f7e4a0b078d56",
+      "status": "SUCCESS",
+      "at": 1797764152071
+    },
+    {
+      "label": "Auditor 2 approval",
+      "hash": "2c0740ebbcdb033d6451fdf454eaac57436b5d86b18ccdd0251b566d19da4915",
+      "status": "SUCCESS",
+      "at": 1797764137323
+    },
+    {
+      "label": "Auditor 1 approval",
+      "hash": "6e1d0b8936adfc1f4c545b9ac080c63ad6218032635895910e91dff6c643267d",
+      "status": "SUCCESS",
+      "at": 1797764131169
+    },
+    {
+      "label": "Seat approval",
+      "hash": "481f978a56c56d7989e08992b35375e6d79699b263c5f2a401a8998e74e16e61",
+      "status": "SUCCESS",
+      "at": 1797764122270
+    },
+    {
+      "label": "Escalate",
+      "hash": "7aa8e623a7887919d30795cf55ce6c4038eae0532a43c87861984f2629ec1899",
+      "status": "SUCCESS",
+      "at": 1797764115765
+    },
+    {
+      "label": "Duplicate bond refund",
+      "hash": "0424b821e561f3a8cd97976325edb5a72755e7e03097093ad8be512e791776b1",
+      "status": "SUCCESS",
+      "at": 1797764041981
+    },
+    {
+      "label": "Duplicate filing",
+      "hash": "6a1332c5f0202fc049c40e8ee4cd1c5abc7e5799ad664471c88ea097ccf794d7",
+      "status": "SUCCESS",
+      "at": 1797764021178
+    },
+    {
+      "label": "File case",
+      "hash": "8aba47b5869196c7cb5baef557b156ff2eae9342044ed45bf8181d1e2c545768",
+      "status": "SUCCESS",
+      "at": 1797764001167
+    },
+    {
+      "label": "Drain clone",
+      "hash": "e26e7966592e26608ba5a78bcded6fc98ba16a07671a6fd2010f52fed36feab9",
+      "status": "SUCCESS",
+      "at": 1797763981976
+    },
+    {
+      "label": "Refill arena clone",
+      "hash": "bcb56bb50ccc5efb51ffc4eb3cb92a92bcd75b2463f1b3beed18d0fb2f176c72",
+      "status": "SUCCESS",
+      "at": 1797763965845
+    },
+    {
+      "label": "Fund pool",
+      "hash": "e9a28866392eb6d4c13b2e1572ede3e9cb51aa02f6282e4ae286ab43e8347d56",
+      "status": "SUCCESS",
+      "at": 1797763946267
+    },
+    {
+      "label": "Create program",
+      "hash": "231355c7181bf330c7a1881a98cd40d62b24429e420b6542825fa9c734e18c4c",
+      "status": "SUCCESS",
+      "at": 1797763941158
+    }
+  ],
+  "activeRole": "researcher",
+  "programId": 8,
+  "drain": {
+    "tx": "e26e7966592e26608ba5a78bcded6fc98ba16a07671a6fd2010f52fed36feab9",
+    "amount": "1000000000",
+    "before": "1000000000",
+    "after": "0",
+    "proofHash": "68bd554c63bd2274f325d245b690fea05cf8a13c81875e6c4449c4a1240e7af1"
+  },
+  "reportHash": "711e1347a56921651ed5f9d51748a6d51e1c5fd621c7f460f4d2c114d5bd4164",
+  "caseId": 15,
+  "dupCaseId": 16,
+  "patchReplay": {
+    "simError": "Authorization rejected: missing caller signature.",
+    "failTx": "5193ba6d9cbbfc176d78bac1293a2624d26d0e423e1a2830e119bda1e04e9a3d",
+    "balanceAfter": "2250000000"
+  },
+  "spamCaseId": 17
+}

@@ -27,23 +27,23 @@ Escrow, hash commitment, acknowledgement and decision deadlines, silence escalat
 
 ## Screens
 
-1. **Arena:** demo Soroban vault with balance, Drain button, state before and after, attack log, patch toggle, replay that fails.
+1. **Arena:** live clone balance from chain, refill, drain signed by the researcher wallet, proof receipt with drain tx.
 2. **File Case:** report hash commitment, severity, payout address commitment, bond, encrypted report pointer, duplicate priority receipt.
-3. **Program Pool:** fund escrow, severity tiers, deadline policy, auditor set snapshot, ghosting score preview.
+3. **Programs:** pools, tiers, cases and ghost scores read from chain.
 4. **Case Room:** acknowledgement, triage, and decision countdowns, status timeline, escalate button that unlocks on expiry, auditor approvals, payout tranches.
-5. **Explorer:** all cases, program ghosting scores, median response times, missed deadlines, proof transaction links.
+5. **Explorer:** cases and ghosting scores from contract counters.
 6. **Researcher Passport:** closed cases, patch attestations, duplicate losses with receipts, bond history.
 7. **Agent filing:** MCP tool schema and CLI stub in `mcp/`, shown in the demo terminal.
 
 ## Architecture
 
 - `contracts/` Soroban contracts: program pool, case escrow with deadlines and quorum, arena vault in vulnerable and patched forms, ghosting score events.
-- `frontend/` Web app for the seven screens above, Stellar testnet wallet connect.
+- `frontend/` Web app, live testnet reads, browser role wallets, real signed transactions.
 - `mcp/` Agent filing spec, tool schema, and CLI stub. Thin wrapper only.
 - `docs/` Demo script, outreach draft, DoraHacks draft.
 - `qa/` Test plans and seeded proof chain checks.
 
-State that decides money lives in the contracts. The frontend reads contract state and events; it does not hold payout authority. The ghosting score is derived only from contract events.
+State that decides money lives in the contracts. The frontend reads contract state over Soroban RPC and signs with testnet role wallets held in browser local storage. Ghosting scores derive from contract counters.
 
 ## Contract state machine
 
@@ -77,7 +77,7 @@ One command, from a clean clone:
 ./run.sh
 ```
 
-That builds the frontend and serves it at http://localhost:4173 (set `PORT` to change the port, for example `PORT=8080 ./run.sh`). Requirements: Node 18 or newer, no install step, no dependencies. The frontend is static and reads the seeded testnet contract IDs and transaction links from `frontend/src/config.json`. No secrets belong in the repo. `.env.example` lists the optional local variables (port, QA Chromium path, testnet RPC override for reseeding); copy it to `.env` only if you need them, and never commit `.env`.
+That installs frontend deps if needed, builds, and serves at http://localhost:4173 (set `PORT` to change the port). Requirements: Node 18 or newer. The app reads live Stellar testnet state over RPC and signs real testnet transactions with browser role wallets created in Setup. No secrets belong in the repo.
 
 Contract tests, from the repo root (Rust toolchain required):
 
@@ -136,7 +136,39 @@ Programs: main program 1 (1 hour windows), short deadline program 2 (20 second w
 | 14 spam vote | gp-aud1 confirms spam | [a22ee8fa816a...](https://stellar.expert/explorer/testnet/tx/a22ee8fa816ac54999ce18f5194b398bd1fba607c44301ce512c08ca937fe2a7) |
 | 14 spam vote | gp-aud2 confirms spam | [b6d81878fadc...](https://stellar.expert/explorer/testnet/tx/b6d81878fadc16e48fca7bdcba117152eafd9f9cc220ba082b4a9f08b1393369) |
 
-Live demo: https://ghostproof-sheik-s-projects1.vercel.app (Stellar testnet, demo funds have no real value). Repository: https://github.com/daud9/ghostproof. Local run: `./run.sh`. Demo video: not yet recorded, script in `docs/DEMO_SCRIPT.md`.
+Live demo: https://ghostproof-arena.vercel.app (Stellar testnet, demo funds have no real value). Repository: https://github.com/daud9/ghostproof. Local run: `./run.sh`. Demo video: not yet recorded, script in `docs/DEMO_SCRIPT.md`.
+
+## Live app flow proof, Dec 20
+
+Fresh browser wallets, app UI only, Stellar testnet. Program #8,
+case #15, duplicate #16, spam #17.
+Patch replay attack failed on chain, as required. Full record: `qa/LIVE_FLOW.json`.
+Reproduce: `cd frontend && npm run qa`.
+
+| Step | Status | Transaction |
+|---|---|---|
+| Create program | SUCCESS | [231355c7181b...](https://stellar.expert/explorer/testnet/tx/231355c7181bf330c7a1881a98cd40d62b24429e420b6542825fa9c734e18c4c) |
+| Fund pool | SUCCESS | [e9a28866392e...](https://stellar.expert/explorer/testnet/tx/e9a28866392eb6d4c13b2e1572ede3e9cb51aa02f6282e4ae286ab43e8347d56) |
+| Refill arena clone | SUCCESS | [bcb56bb50ccc...](https://stellar.expert/explorer/testnet/tx/bcb56bb50ccc5efb51ffc4eb3cb92a92bcd75b2463f1b3beed18d0fb2f176c72) |
+| Drain clone | SUCCESS | [e26e7966592e...](https://stellar.expert/explorer/testnet/tx/e26e7966592e26608ba5a78bcded6fc98ba16a07671a6fd2010f52fed36feab9) |
+| File case | SUCCESS | [8aba47b58691...](https://stellar.expert/explorer/testnet/tx/8aba47b5869196c7cb5baef557b156ff2eae9342044ed45bf8181d1e2c545768) |
+| Duplicate filing | SUCCESS | [6a1332c5f020...](https://stellar.expert/explorer/testnet/tx/6a1332c5f0202fc049c40e8ee4cd1c5abc7e5799ad664471c88ea097ccf794d7) |
+| Duplicate bond refund | SUCCESS | [0424b821e561...](https://stellar.expert/explorer/testnet/tx/0424b821e561f3a8cd97976325edb5a72755e7e03097093ad8be512e791776b1) |
+| Escalate | SUCCESS | [7aa8e623a788...](https://stellar.expert/explorer/testnet/tx/7aa8e623a7887919d30795cf55ce6c4038eae0532a43c87861984f2629ec1899) |
+| Seat approval | SUCCESS | [481f978a56c5...](https://stellar.expert/explorer/testnet/tx/481f978a56c56d7989e08992b35375e6d79699b263c5f2a401a8998e74e16e61) |
+| Auditor 1 approval | SUCCESS | [6e1d0b8936ad...](https://stellar.expert/explorer/testnet/tx/6e1d0b8936adfc1f4c545b9ac080c63ad6218032635895910e91dff6c643267d) |
+| Auditor 2 approval | SUCCESS | [2c0740ebbcdb...](https://stellar.expert/explorer/testnet/tx/2c0740ebbcdb033d6451fdf454eaac57436b5d86b18ccdd0251b566d19da4915) |
+| Tranche 1 payout | SUCCESS | [1e377bba0c7a...](https://stellar.expert/explorer/testnet/tx/1e377bba0c7af653eae96d326296c7de6357c5f8dc7fc45f3c2f7e4a0b078d56) |
+| Fund patched clone | SUCCESS | [d6dbdba74161...](https://stellar.expert/explorer/testnet/tx/d6dbdba741616f4e3b629c9bd61e69bc9aab38bd0a16b15a43bf50b652c7a4b3) |
+| Patch replay attack | FAILED | [5193ba6d9cbb...](https://stellar.expert/explorer/testnet/tx/5193ba6d9cbbfc176d78bac1293a2624d26d0e423e1a2830e119bda1e04e9a3d) |
+| Patch attestation | SUCCESS | [4ba3de2ed2fa...](https://stellar.expert/explorer/testnet/tx/4ba3de2ed2faf6e3e86603ae407e1395ab4b042e9c9687cfe989eb3950cab03e) |
+| Tranche 2 payout | SUCCESS | [52a11d3a2e2e...](https://stellar.expert/explorer/testnet/tx/52a11d3a2e2e24005caf6c8313928464a9429ce26e65f7bba09ec77616ed3c98) |
+| Spam filing | SUCCESS | [b20f7ac17d13...](https://stellar.expert/explorer/testnet/tx/b20f7ac17d13f104a7befd92735439ae1099402ab7dfd53db8c35701bf9a78b1) |
+| Spam ack | SUCCESS | [b061e12ee3e6...](https://stellar.expert/explorer/testnet/tx/b061e12ee3e6c87089c589c3ebc74288851f4615eb8a33521eb5d1c410c05ebb) |
+| Spam triage | SUCCESS | [893c1b7d5e0f...](https://stellar.expert/explorer/testnet/tx/893c1b7d5e0ff724def4ca2980eeb0b2f75c7c68aaa716439263277e5b0e27d1) |
+| Spam reject | SUCCESS | [04ffe54b4594...](https://stellar.expert/explorer/testnet/tx/04ffe54b4594b9fbfd93555ff78ef63af96c173268e784755681f1487dd076a1) |
+| Spam vote 1 | SUCCESS | [e3b41ff179b1...](https://stellar.expert/explorer/testnet/tx/e3b41ff179b1da755f358fd4ce9494dca48447feffc9a00c84a6069c21af3d00) |
+| Spam vote 2, bond slashed | SUCCESS | [0e4103b7b043...](https://stellar.expert/explorer/testnet/tx/0e4103b7b043a9364735d887d81639c8c153e34db77b66be2e1714b67ae592f4) |
 
 ## Honest limits
 
@@ -145,9 +177,9 @@ Live demo: https://ghostproof-sheik-s-projects1.vercel.app (Stellar testnet, dem
 - Auditor quorum is a trust assumption. GhostProof makes silence costly and visible; it does not remove the need for honest auditors.
 - Report contents stay off chain behind an encrypted pointer. The chain proves timing, priority, and proof binding, not report quality.
 - MCP filing is a spec plus CLI stub. It is not a hosted agent service, it does not sign, and it does not submit transactions. The stub prints the contract call it would make against the deployed testnet escrow contract.
-- Failed replay and invalid quorum are simulation rejections. The CLI rejected both before submission, so there is no transaction hash for either. The patched vault balance staying at 100 testnet XLM, plus the on-chain patch replay attestation transaction, is the proof. Both are labeled SIMULATION REJECTION in the frontend, never dressed up as transactions.
+- Patch replay in the app runs an enforce-mode RPC simulation, then submits the attack signed by the researcher. It fails on chain for missing caller authorization and the failed transaction hash is shown. The seeded CLI proof chain rejected the same attack in simulation before submission, so that historical row carries no hash.
 - The patched vault deploy transaction hash was not recorded. Its contract page is linked instead, and `contracts/DEPLOYMENTS.md` records the WASM hash prefix.
-- Demo clock compression: the frontend walkthrough compresses deadline policy (90 second acknowledgement, 180 second triage, 240 second decision) so a judge can watch a deadline expire, with real policy hours shown beside it. On chain, program 1 used 1 hour windows and program 2 used 20 second windows for the escalation proof. Frontend balances, tiers, and ghost scores marked DEMO SEED are seeded walkthrough values, not live chain reads. The frontend does not connect a wallet and signs nothing.
+- Judge program windows are short by design (90 second acknowledgement) so silence and escalation happen in one sitting. Deadlines, countdowns and balances are live chain values. Role wallet keys live in browser local storage, testnet only.
 - Cut by design: ZK exploit proof, anonymity relayer, token, chat, AI triage, multi-chain, legal arbitration, KYC flow.
 
 ## Demo in 2 minutes
@@ -158,10 +190,10 @@ Full script with timestamps and captions: `docs/DEMO_SCRIPT.md`. Summary: drain 
 
 Stellar Hacks Full Orbit, open theme, no tracks. Scores: Working product 30, Innovation 25, Market fit 25, Code quality 20.
 
-- **Working product (30):** one-command run, seeded testnet proof chain above with linked transactions, failure cases shown (invalid quorum, duplicate loss, failed replay). Live demo deployed and public.
+- **Working product (30):** one-command run, live testnet flow in the app itself, seeded proof chain above, failure cases shown (duplicate loss, failed patch replay, spam slash). Live demo deployed and public.
 - **Innovation (25):** the four headline features only. Prior art is disclosed, not dressed up as new.
 - **Market fit (25):** named users are Stellar protocol teams running bounties and the researchers who file into them. The pain is ghosting, duplicate disputes, and unprovable fix status.
-- **Code quality (20):** contract state machine and invariants above, 25 contract tests passing (`cargo test --workspace`), frontend QA script passing on desktop and mobile viewports, honest limits, no placeholder contract IDs at submission.
+- **Code quality (20):** contract state machine and invariants above, 25 contract tests passing (`cargo test --workspace`), frontend QA driving the full live flow in Chromium, honest limits, no placeholder contract IDs.
 
 ## Status
 
