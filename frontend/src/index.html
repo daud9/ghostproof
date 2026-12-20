@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GhostProof Proof Arena</title>
+<meta name="description" content="Drain the clone, seal the report, and if the protocol ghosts you, the contract flips payout power and publishes their ghosting score.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M8 28V15a8 8 0 0 1 16 0v13l-4-3-4 3-4-3z' fill='%23f2a81d'/%3E%3Ccircle cx='13' cy='15' r='1.8' fill='%230a0c0b'/%3E%3Ccircle cx='19' cy='15' r='1.8' fill='%230a0c0b'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<button id="drawerBtn" class="drawer-btn" aria-label="Open case rail" aria-expanded="false">
+  <span></span><span></span><span></span>
+</button>
+<div id="scrim" class="scrim" hidden></div>
+
+<aside id="rail" class="rail" aria-label="Case rail">
+  <div class="rail-brand">
+    <svg class="ghost-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 28V15a8 8 0 0 1 16 0v13l-4-3-4 3-4-3z"/><circle cx="13" cy="15" r="1.8"/><circle cx="19" cy="15" r="1.8"/></svg>
+    <div>
+      <p class="brand-name">GhostProof</p>
+      <p class="brand-sub">Proof Arena</p>
+    </div>
+    <span class="rail-file">GP/26</span>
+  </div>
+
+  <div class="rail-chain" id="railChain"></div>
+
+  <nav class="rail-nav" id="railNav" aria-label="Screens"></nav>
+
+  <div class="rail-foot">
+    <div class="legend">
+      <p><i class="dot dot-amber"></i> Ghost deadline running</p>
+      <p><i class="dot dot-teal"></i> Proof verified</p>
+      <p><i class="dot dot-rust"></i> Funds at risk</p>
+      <p><i class="dot dot-dim"></i> Waiting on a step</p>
+    </div>
+    <div class="honesty">
+      <p><strong>Simulated</strong> steps run in this browser and say so.</p>
+      <p><strong>On-chain</strong> steps link to a transaction from <code>config.json</code>. Simulation rejections are labeled and carry no hash.</p>
+    </div>
+    <label class="addr-label" for="addrInput">Payout address (Stellar testnet)</label>
+    <div class="addr-row">
+      <input id="addrInput" type="text" spellcheck="false" autocomplete="off"
+             placeholder="Paste G... address" aria-describedby="addrMsg">
+      <button id="addrBtn" type="button">Set</button>
+    </div>
+    <p id="addrMsg" class="addr-msg" role="status"></p>
+  </div>
+</aside>
+
+<main class="main">
+  <header class="topbar">
+    <div>
+      <p class="crumb" id="crumb">GhostProof / Arena</p>
+      <h1 id="screenTitle">Arena</h1>
+      <p class="screen-lede" id="screenLede"></p>
+    </div>
+    <div class="topbar-side">
+      <span class="stamp" id="modeStamp">DEMO SEED</span>
+      <p class="topbar-clock" id="topClock"></p>
+    </div>
+  </header>
+  <section id="screen" class="screen" aria-live="polite"></section>
+  <footer class="foot">
+    <p>GhostProof Proof Arena. Testnet only. The arena vault is a clone built to be drained. No live protocol funds, no real reports.</p>
+    <p class="foot-mono" id="footContracts"></p>
+  </footer>
+</main>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+{"description":"GhostProof Proof Arena forensic workspace. Static, zero dependencies.","engines":{"node":">=18"},"name":"ghostproof-frontend","private":true,"scripts":{"build":"node scripts/build.mjs","qa":"node scripts/qa.mjs","start":"node scripts/build.mjs && node scripts/serve.mjs"},"type":"module","version":"0.1.0"}
