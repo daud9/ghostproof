@@ -8,6 +8,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "qa": "node scripts/qa.mjs",
+    "test": "node --test test/*.test.mjs",
     "start": "node scripts/build.mjs && node scripts/serve.mjs"
   },
   "type": "module",

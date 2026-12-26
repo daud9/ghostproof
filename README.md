@@ -10,8 +10,8 @@ Four features are the headline. Everything else is table stakes, listed under pr
 
 1. **In-product exploit proof bound to the case.** The researcher runs the drain against a clone or demo Soroban vault inside GhostProof. The drain transaction hash and the vault state before and after are bound to the sealed report hash, so the case evidence is an executed proof, not a claim in a PDF.
 2. **Patch replay attestation tranche.** After a fix, the same attack runs against the patched clone and must fail. That attestation closes the case and unlocks the final payout tranche. Exploit, fix, and payment form one loop.
-3. **Public ghosting score explorer.** Per program: median acknowledgement, triage, and decision times, missed deadlines, and escalation count, computed from contract events. Response behaviour is public, not a private support metric.
-4. **Agent MCP filing bound to proof.** An AI security agent files through an MCP tool surface with bond, duplicate check, and a proof arena run attached. See `mcp/README.md`. This is a thin wrapper spec with a CLI stub, not an agent marketplace.
+3. **Public ghosting score explorer.** Per program: median acknowledgement, triage, and decision times from case timestamps read from the contract, missed deadlines, and escalation count. Response behaviour is public, not a private support metric. The exact formula and its minimum sample rule are published under Ghost score below.
+4. **Agent MCP foundation bound to proof.** An AI security agent reads programs and cases from chain, prepares the canonical report commitment, and emits a signing request with bond, duplicate check, and proof binding in the call plan. A human wallet signs; the agent never holds keys. See `mcp/README.md`. It is a local CLI plus MCP stdio server, not a hosted service and not an agent marketplace.
 
 ## Prior art disclosure
 
@@ -20,30 +20,86 @@ Escrow, hash commitment, acknowledgement and decision deadlines, silence escalat
 ## How a case flows
 
 1. A program funds a testnet escrow pool and sets severity tiers, deadline policy, and a fixed auditor set.
-2. A researcher drains the arena clone. The proof hash is sealed into a case with a report hash commitment, a committed payout address, an encrypted report pointer, and a bond. The bounty amount is reserved at commit time.
-3. Countdowns run for acknowledgement, triage, and decision. A duplicate filer receives a signed priority receipt showing the earlier commitment that beat them.
+2. A researcher drains the arena clone. The proof hash is sealed into a case with a report hash commitment, a committed payout address, and a bond. The report itself stays off chain: the researcher keeps the encrypted copy locally or exported and shares it with the program off chain, because the contract has no report pointer field. The bounty amount is reserved at commit time.
+3. Countdowns run for acknowledgement, triage, and decision. A duplicate case is marked Duplicate on chain with `duplicate_of` naming the earlier commitment that beat it. There is no separate signed receipt; the case record and its commitment ledger are the evidence.
 4. If the program decides on time, approval pays tranche 1. If a deadline is missed, anyone can escalate: the program signer seat flips to the researcher, and researcher plus 2 of 3 auditors can approve. The program cannot withdraw reserved funds or swap auditors mid-case.
 5. The patched clone is replayed with the same attack. Failure of the attack is attested on chain and pays tranche 2, or the disclosure timer expiry releases it.
 
 ## Screens
 
 1. **Arena:** live clone balance from chain, refill, drain signed by the researcher wallet, proof receipt with drain tx.
-2. **File Case:** report hash commitment, severity, payout address commitment, bond, encrypted report pointer, duplicate priority receipt.
-3. **Programs:** pools, tiers, cases and ghost scores read from chain.
+2. **File Case:** report editor and encryption in the upgrade, report hash commitment, severity, payout address commitment, bond, duplicate outcome naming the winning case.
+3. **Programs:** pools, tiers, cases and ghost scores read from chain, with program management in the upgrade below.
 4. **Case Room:** acknowledgement, triage, and decision countdowns, status timeline, escalate button that unlocks on expiry, auditor approvals, payout tranches.
-5. **Explorer:** cases and ghosting scores from contract counters.
-6. **Researcher Passport:** closed cases, patch attestations, duplicate losses with receipts, bond history.
-7. **Agent filing:** MCP tool schema and CLI stub in `mcp/`, shown in the demo terminal.
+5. **Explorer:** cases and ghosting scores from contract counters and case timestamps, paginated in the upgrade below.
+6. **Researcher Passport:** closed cases, patch attestations, duplicate losses with the winning case named, bond history.
+7. **Agent foundation:** MCP tools in `mcp/` for chain reads, report preparation, and human-wallet signing requests. The agent does not sign or submit.
 
 ## Architecture
 
 - `contracts/` Soroban contracts: program pool, case escrow with deadlines and quorum, arena vault in vulnerable and patched forms, ghosting score events.
 - `frontend/` Web app, live testnet reads, browser role wallets, real signed transactions.
-- `mcp/` Agent filing spec, tool schema, and CLI stub. Thin wrapper only.
+- `mcp/` Agent foundation: stdlib-only Python CLI and MCP stdio server with real read-only Soroban RPC simulation, canonical report commitment preparation, and signing-request payloads. It never signs or submits.
 - `docs/` Demo script, outreach draft, DoraHacks draft.
 - `qa/` Test plans and seeded proof chain checks.
 
-State that decides money lives in the contracts. The frontend reads contract state over Soroban RPC and signs with testnet role wallets held in browser local storage. Ghosting scores derive from contract counters.
+State that decides money lives in the contracts. The frontend reads contract state over Soroban RPC and signs with testnet role wallets. There is no backend: no server stores reports, keys, or case state. Ghosting scores derive from contract counters and case timestamps read from chain.
+
+## Ghost score
+
+Computed in the frontend from the program record and its cases as read
+from the contract. It is not stored on chain as a score.
+
+- Response times are medians, not averages: median acknowledgement
+  time (`acked_at - committed_at`), median triage time
+  (`triaged_at - committed_at`), and median decision time
+  (`decided_at - committed_at`), each over the cases that reached that
+  stage with a recorded timestamp. For an even number of samples the
+  median is the average of the two middle values.
+- Sample: the program cases from the full loaded case set, excluding
+  duplicates (status Duplicate or `duplicate_of` set), because
+  duplicates never enter the ack flow. Minimum sample: fewer than 3
+  sampled cases shows "insufficient data" and no numeric score. A
+  program with zero cases does not score 100, and a single fast
+  acknowledgement does not earn a perfect score.
+- Formula, once the sample rule is met, exactly as computed in
+  `frontend/src/lib/chainstate.js`:
+  `score=clamp(round(100 - escalationRate*50 - (1-ackRate)*30 - min(20, medianAckSecs/ack_window*20)),0,100)`
+  where escalationRate is escalated sampled cases / sample, ackRate is
+  sampled cases with `acked_at` set / sample, and medianAckSecs is the
+  median of `acked_at - committed_at` over acknowledged sampled cases.
+  If no sampled case was ever acknowledged, the median penalty is the
+  full 20 points. The medians, missed deadline count, and escalation
+  count are shown beside the score so the number can be checked, not
+  just trusted.
+
+## Platform upgrade in progress
+
+On the `upgrade/platform-complete` branch, not yet the live demo. Only
+work actually being built is listed here, and the live demo link below
+still serves the previous build until a merge and deploy are approved:
+
+- Encrypted demo wallet storage with lock, replacing plaintext role
+  keys, plus Freighter connect with testnet network check and signing
+  through the external wallet. Demo wallets remain the judge path.
+- Real report editor with validation, canonical SHA-256 commitment
+  (the same `ghostproof-report-v1` format the MCP tools compute), and
+  client-side encryption. Encrypted report copies are local or
+  exported by the researcher; there is no backend and no hosted report
+  storage, and the unchanged contract has no encrypted-report pointer
+  field, so only the commitment hash goes on chain.
+- Paginated program and case history with loaded-of-total labels, so
+  Explorer and Passport no longer present a recent window as complete.
+- Case Room with case selection, timeline, and role views, and program
+  management (create form, fund, withdraw unreserved, pause, resume,
+  auditor rotation) using functions the deployed contract already
+  exposes.
+- MCP foundation in `mcp/` as described above: real reads and
+  preparation, human signing, no hosted endpoint.
+
+The contract is unchanged by this upgrade: no redeploy, same contract
+IDs, same proof chain. Anything that would need a contract change is
+documented as optional future work, not shipped silently.
 
 ## Contract state machine
 
@@ -58,7 +114,7 @@ Key transitions:
 - `escalate` by anyone after a missed deadline; flips the program signer seat to the researcher.
 - `approve` by program plus 2 of 3 auditors before escalation, or researcher plus 2 of 3 auditors after escalation.
 - Tranche 1 pays on approval. Tranche 2 pays on patch replay attestation or disclosure timer expiry.
-- `reject` refunds or slashes the bond only by auditor quorum. `duplicate` resolves by earlier commitment, with receipt. `disclose` fires after the disclosure timer.
+- `reject` refunds or slashes the bond only by auditor quorum. `duplicate` resolves by earlier commitment and records `duplicate_of` on the losing case. `disclose` fires after the disclosure timer.
 
 Invariants:
 
@@ -112,7 +168,7 @@ Programs: main program 1 (1 hour windows), short deadline program 2 (20 second w
 | 4a create program | program 1, tiers 1/5/10/50 testnet XLM | [e1c1f1a7fb10...](https://stellar.expert/explorer/testnet/tx/e1c1f1a7fb10e4c3478f62dcc5397e5b4ca56428baaa91c90e2ac91ee2cd071b) |
 | 4 fund program pool | pool funded with 1000 testnet XLM | [82b6c5f75018...](https://stellar.expert/explorer/testnet/tx/82b6c5f750188ee6aff0bed72883b16ccec5a694cf4e819c6affaa8b67230ec5) |
 | 5 commit case | case 1 high severity, bond posted, 10 testnet XLM reserved, proof bound to drain tx | [dbb5d36f4d49...](https://stellar.expert/explorer/testnet/tx/dbb5d36f4d49b2dfb3da8c32456e79154655ae53007a762807d861f386d07f1d) |
-| 6 duplicate commitment | case 2 marked duplicate of case 1, priority receipt event emitted | [e0889473a395...](https://stellar.expert/explorer/testnet/tx/e0889473a395a661a786fdab94a7d6927e5b8dbedd6ce0e9dc7dcdf62d5338e5) |
+| 6 duplicate commitment | case 2 marked duplicate of case 1, `duplicate_of` recorded on chain | [e0889473a395...](https://stellar.expert/explorer/testnet/tx/e0889473a395a661a786fdab94a7d6927e5b8dbedd6ce0e9dc7dcdf62d5338e5) |
 | 6b duplicate bond refund | duplicate filer bond returned | [ad60757459f2...](https://stellar.expert/explorer/testnet/tx/ad60757459f20adcdc6e08f7a3f1495be348196bab74bb9408da4a8896614608) |
 | 7 acknowledge | program acknowledges case 1 | [b7b37bcfe95c...](https://stellar.expert/explorer/testnet/tx/b7b37bcfe95c1ae2802998ba910cbfe48995276f792942573e1c06595922b34f) |
 | 7b triage | program triages case 1 | [9e51cca5ca99...](https://stellar.expert/explorer/testnet/tx/9e51cca5ca9991a46a77cda321cdf52fccf0c2927466e4566bb5683be3ccf967) |
@@ -176,10 +232,12 @@ Reproduce: `cd frontend && npm run qa`.
 - The arena clone is a demo vault. Proving a drain on a clone does not prove exploitability of a production deployment with different configuration.
 - Auditor quorum is a trust assumption. GhostProof makes silence costly and visible; it does not remove the need for honest auditors.
 - Report contents stay off chain behind an encrypted pointer. The chain proves timing, priority, and proof binding, not report quality.
-- MCP filing is a spec plus CLI stub. It is not a hosted agent service, it does not sign, and it does not submit transactions. The stub prints the contract call it would make against the deployed testnet escrow contract.
+- MCP is a local foundation, not a hosted agent service. Its reads are real read-only simulations against the deployed testnet escrow, and its report commitment matches the frontend format, but it does not sign and does not submit transactions. Filing and escalation require a human wallet. No agent-filed case exists through this surface.
+- There is no backend. Report text and encrypted report copies live in the researcher's browser or in files they export, and are shared off chain by the researcher. Losing the local copy or its key loses the report; the chain keeps only the commitment hash, timing, priority, and proof binding.
+- The contract is unchanged by the platform upgrade. It has no report pointer, program name, or metadata field, and tiers, bond, and deadline windows cannot be edited after program creation. Program management works within those limits.
 - Patch replay in the app runs an enforce-mode RPC simulation, then submits the attack signed by the researcher. It fails on chain for missing caller authorization and the failed transaction hash is shown. The seeded CLI proof chain rejected the same attack in simulation before submission, so that historical row carries no hash.
 - The patched vault deploy transaction hash was not recorded. Its contract page is linked instead, and `contracts/DEPLOYMENTS.md` records the WASM hash prefix.
-- Judge program windows are short by design (90 second acknowledgement) so silence and escalation happen in one sitting. Deadlines, countdowns and balances are live chain values. Role wallet keys live in browser local storage, testnet only.
+- Judge program windows are short by design (90 second acknowledgement) so silence and escalation happen in one sitting. Deadlines, countdowns and balances are live chain values. In the live demo, role wallet keys live in browser local storage, testnet only; the upgrade branch replaces that with encrypted demo wallet storage and Freighter signing, and neither is live until merged and deployed.
 - Cut by design: ZK exploit proof, anonymity relayer, token, chat, AI triage, multi-chain, legal arbitration, KYC flow.
 
 ## Demo in 2 minutes
@@ -193,7 +251,7 @@ Stellar Hacks Full Orbit, open theme, no tracks. Scores: Working product 30, Inn
 - **Working product (30):** one-command run, live testnet flow in the app itself, seeded proof chain above, failure cases shown (duplicate loss, failed patch replay, spam slash). Live demo deployed and public.
 - **Innovation (25):** the four headline features only. Prior art is disclosed, not dressed up as new.
 - **Market fit (25):** named users are Stellar protocol teams running bounties and the researchers who file into them. The pain is ghosting, duplicate disputes, and unprovable fix status.
-- **Code quality (20):** contract state machine and invariants above, 25 contract tests passing (`cargo test --workspace`), frontend QA driving the full live flow in Chromium, honest limits, no placeholder contract IDs.
+- **Code quality (20):** contract state machine and invariants above, 25 contract tests passing (`cargo test --workspace`), 29 MCP tests including live testnet reads (`python3 mcp/test_mcp.py`), frontend QA driving the full live flow in Chromium, honest limits, no placeholder contract IDs.
 
 ## Status
 
