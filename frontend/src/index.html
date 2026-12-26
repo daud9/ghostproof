@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GhostProof Proof Arena</title>
-<meta name="description" content="Drain the clone, seal the report, and if the protocol ghosts you, the contract flips payout power and publishes their ghosting score.">
+<meta name="description" content="Drain the clone, seal the report, and if the protocol ghosts you, the contract flips payout power and publishes their ghosting score. Live Stellar testnet.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M8 28V15a8 8 0 0 1 16 0v13l-4-3-4 3-4-3z' fill='%23f2a81d'/%3E%3Ccircle cx='13' cy='15' r='1.8' fill='%230a0c0b'/%3E%3Ccircle cx='19' cy='15' r='1.8' fill='%230a0c0b'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -23,13 +23,10 @@
     </div>
     <span class="rail-file">GP/26</span>
   </div>
-
-  <div class="rail-chain" id="railChain"></div>
-
+  <div class="rail-chain" id="railChain" role="status"></div>
   <nav class="rail-nav" id="railNav" aria-label="Screens"></nav>
-
   <div class="rail-foot">
-    <div class="legend">
+    <div class="legend" aria-hidden="true">
       <p><i class="dot dot-amber"></i> Ghost deadline running</p>
       <p><i class="dot dot-teal"></i> Proof verified</p>
       <p><i class="dot dot-rust"></i> Funds at risk</p>
@@ -37,36 +34,34 @@
     </div>
     <div class="honesty">
       <p><strong>Live testnet.</strong> Balances and cases read from chain. Actions sign real transactions.</p>
-      <p>Role keys stay in this browser. Testnet only.</p>
+      <p>Demo wallet keys are encrypted in this browser. Not hardware security. Testnet only.</p>
     </div>
-    <label class="addr-label" for="roleSelect">Active role wallet</label>
-    <div class="addr-row">
-      <select id="roleSelect" aria-describedby="roleMsg"></select>
-    </div>
-    <p id="roleMsg" class="addr-msg" role="status"></p>
-    <button id="resetBtn" class="rail-reset" type="button">Reset browser wallets</button>
+    <div id="railWallet"></div>
   </div>
 </aside>
 
 <main class="main">
   <header class="topbar">
-    <div>
+    <div class="topbar-title">
       <p class="crumb" id="crumb">GhostProof / Arena</p>
       <h1 id="screenTitle">Arena</h1>
       <p class="screen-lede" id="screenLede"></p>
     </div>
     <div class="topbar-side">
       <span class="stamp" id="modeStamp">LIVE TESTNET</span>
-      <p class="topbar-clock" id="topClock"></p>
+      <p class="topbar-clock" id="topClock" role="status"></p>
+      <div id="topWallet" class="top-wallet"></div>
     </div>
   </header>
-  <section id="screen" class="screen" aria-live="polite"></section>
+  <div id="pendingStrip" aria-live="polite"></div>
+  <section id="screen" class="screen"></section>
   <footer class="foot">
-    <p>GhostProof Proof Arena. Stellar testnet. Clone vault, testnet funds, no real reports.</p>
+    <p>GhostProof Proof Arena. Stellar testnet. Clone vaults are shared global contracts. Testnet funds have no real value.</p>
     <p class="foot-mono" id="footContracts"></p>
   </footer>
 </main>
 
+<div id="modalRoot"></div>
 <script src="config.js"></script>
 <script src="app.js"></script>
 </body>

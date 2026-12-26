@@ -1,154 +1,187 @@
 {
-  "txLog": [
+  "generatedAt": "2026-12-26T16:25:11.861Z",
+  "network": "Stellar testnet",
+  "note": "QA live flow, public state only. Wallets and vault stripped.",
+  "programId": 15,
+  "caseId": 26,
+  "dupCaseId": 27,
+  "spamCaseId": 28,
+  "drainTx": "4377bd1efeec392e7a7489c05e2f9241a4fa616a359199c4dfc603c1aa159018",
+  "proofHash": "84606b2e3f47c79be6b8b53bfaeb56cf541a7c30788452d5e5a11fe23c20cdd2",
+  "patchReplayFailTx": "095eafb7cdf4b1db28e0b2f0dc746884745d4e9b0aa522b7c13a759e92d484fa",
+  "counts": {
+    "txs": 24,
+    "confirmed": 23,
+    "failed": 1
+  },
+  "txs": [
     {
-      "label": "Spam vote 2, bond slashed",
-      "hash": "0e4103b7b043a9364735d887d81639c8c153e34db77b66be2e1714b67ae592f4",
-      "status": "SUCCESS",
-      "at": 1797764265774
+      "label": "Spam vote 2",
+      "hash": "3082b033a3a7ac33a0d52b3808d1560c1de1435576ee2809b2958fa3d1ba55ee",
+      "state": "confirmed",
+      "caseId": 28,
+      "programId": 15
     },
     {
       "label": "Spam vote 1",
-      "hash": "e3b41ff179b1da755f358fd4ce9494dca48447feffc9a00c84a6069c21af3d00",
-      "status": "SUCCESS",
-      "at": 1797764251358
+      "hash": "41d52093381d04b1e34a11f047e353f21d76723052eddc61bab51294bbc26512",
+      "state": "confirmed",
+      "caseId": 28,
+      "programId": 15
     },
     {
       "label": "Spam reject",
-      "hash": "04ffe54b4594b9fbfd93555ff78ef63af96c173268e784755681f1487dd076a1",
-      "status": "SUCCESS",
-      "at": 1797764235760
+      "hash": "191952a33b36c7d36d135be001eea416e0014e68faa98507e8dfe519e11edf0c",
+      "state": "confirmed",
+      "caseId": 28,
+      "programId": 15
     },
     {
       "label": "Spam triage",
-      "hash": "893c1b7d5e0ff724def4ca2980eeb0b2f75c7c68aaa716439263277e5b0e27d1",
-      "status": "SUCCESS",
-      "at": 1797764221861
+      "hash": "af3ed975e9af092a41f22fd7ff4612bdb9411a693b11d7afaae5ecd304e232b0",
+      "state": "confirmed",
+      "caseId": 28,
+      "programId": 15
     },
     {
       "label": "Spam ack",
-      "hash": "b061e12ee3e6c87089c589c3ebc74288851f4615eb8a33521eb5d1c410c05ebb",
-      "status": "SUCCESS",
-      "at": 1797764201667
+      "hash": "8f8db3d2b462b61aa667189a3597419c6d8dfe3453a9cb1b90f458efed2f6f79",
+      "state": "confirmed",
+      "caseId": 28,
+      "programId": 15
     },
     {
-      "label": "Spam filing",
-      "hash": "b20f7ac17d13f104a7befd92735439ae1099402ab7dfd53db8c35701bf9a78b1",
-      "status": "SUCCESS",
-      "at": 1797764186166
+      "label": "Spam demo filing",
+      "hash": "e54f5e6ee9e313e7a56cc46477fadb8fdcac3b6cf481e88aa9b6ec441805983e",
+      "state": "confirmed",
+      "caseId": null,
+      "programId": 15
     },
     {
-      "label": "Tranche 2 payout",
-      "hash": "52a11d3a2e2e24005caf6c8313928464a9429ce26e65f7bba09ec77616ed3c98",
-      "status": "SUCCESS",
-      "at": 1797764176257
+      "label": "Pay tranche 2 case #26",
+      "hash": "0527c639bf57c482d9e993acf8289479136b988daf27d24db9ce0a311e5f4272",
+      "state": "confirmed",
+      "caseId": 26,
+      "programId": 15
     },
     {
-      "label": "Patch attestation",
-      "hash": "4ba3de2ed2faf6e3e86603ae407e1395ab4b042e9c9687cfe989eb3950cab03e",
-      "status": "SUCCESS",
-      "at": 1797764167548
+      "label": "Submit patch attestation case #26",
+      "hash": "cd1ef686370ddc4f614589f6aebd17516a5aedbf741c6fc480cad44f3ad5ac17",
+      "state": "confirmed",
+      "caseId": 26,
+      "programId": 15
     },
     {
       "label": "Patch replay attack",
-      "hash": "5193ba6d9cbbfc176d78bac1293a2624d26d0e423e1a2830e119bda1e04e9a3d",
-      "status": "FAILED",
-      "at": 1797764161359
+      "hash": "095eafb7cdf4b1db28e0b2f0dc746884745d4e9b0aa522b7c13a759e92d484fa",
+      "state": "failed",
+      "caseId": null,
+      "programId": null
     },
     {
-      "label": "Fund patched clone",
-      "hash": "d6dbdba741616f4e3b629c9bd61e69bc9aab38bd0a16b15a43bf50b652c7a4b3",
-      "status": "SUCCESS",
-      "at": 1797764155790
+      "label": "Fund patched vault",
+      "hash": "4a8b338356088324334bf015983eb50100d91101d20d1b40d655a3aec90aec8f",
+      "state": "confirmed",
+      "caseId": null,
+      "programId": null
     },
     {
-      "label": "Tranche 1 payout",
-      "hash": "1e377bba0c7af653eae96d326296c7de6357c5f8dc7fc45f3c2f7e4a0b078d56",
-      "status": "SUCCESS",
-      "at": 1797764152071
+      "label": "Pay tranche 1 case #26",
+      "hash": "5d89f345c6236c2781096c993703e1ad04b339493bd5a287eae1ab60249e5fe4",
+      "state": "confirmed",
+      "caseId": 26,
+      "programId": 15
     },
     {
-      "label": "Auditor 2 approval",
-      "hash": "2c0740ebbcdb033d6451fdf454eaac57436b5d86b18ccdd0251b566d19da4915",
-      "status": "SUCCESS",
-      "at": 1797764137323
+      "label": "Auditor 2 approve case #26",
+      "hash": "37010980318a14f9fa74e58adb5d9ec09b8868e0655e00bc32491b0fd98e53a3",
+      "state": "confirmed",
+      "caseId": 26,
+      "programId": 15
     },
     {
-      "label": "Auditor 1 approval",
-      "hash": "6e1d0b8936adfc1f4c545b9ac080c63ad6218032635895910e91dff6c643267d",
-      "status": "SUCCESS",
-      "at": 1797764131169
+      "label": "Auditor 1 approve case #26",
+      "hash": "23a9bb01fd2c61c15390003a5b290b4c1a29d500c52bd94ad7d87e9e6fd4519f",
+      "state": "confirmed",
+      "caseId": 26,
+      "programId": 15
     },
     {
-      "label": "Seat approval",
-      "hash": "481f978a56c56d7989e08992b35375e6d79699b263c5f2a401a8998e74e16e61",
-      "status": "SUCCESS",
-      "at": 1797764122270
+      "label": "Seat approve case #26",
+      "hash": "5435c0f273949afa1fe6e122ffde84d9b53b84cd9b97bc89f3d01144f6c179a7",
+      "state": "confirmed",
+      "caseId": 26,
+      "programId": 15
     },
     {
-      "label": "Escalate",
-      "hash": "7aa8e623a7887919d30795cf55ce6c4038eae0532a43c87861984f2629ec1899",
-      "status": "SUCCESS",
-      "at": 1797764115765
+      "label": "Escalate case #26",
+      "hash": "9ca1c2931e262b3debc74874f2db9720f43bdf83ae120618ad738e3c4cd47a8c",
+      "state": "confirmed",
+      "caseId": 26,
+      "programId": 15
+    },
+    {
+      "label": "QA injected pending reconcile",
+      "hash": "dbb5d36f4d49b2dfb3da8c32456e79154655ae53007a762807d861f386d07f1d",
+      "state": "confirmed",
+      "caseId": null,
+      "programId": null
     },
     {
       "label": "Duplicate bond refund",
-      "hash": "0424b821e561f3a8cd97976325edb5a72755e7e03097093ad8be512e791776b1",
-      "status": "SUCCESS",
-      "at": 1797764041981
+      "hash": "01e97b5fa1b86d17e238ca89e735e459e95c320eef6b5fbe12aac293681d5fa6",
+      "state": "confirmed",
+      "caseId": 27,
+      "programId": 15
     },
     {
-      "label": "Duplicate filing",
-      "hash": "6a1332c5f0202fc049c40e8ee4cd1c5abc7e5799ad664471c88ea097ccf794d7",
-      "status": "SUCCESS",
-      "at": 1797764021178
+      "label": "Duplicate filing (demo)",
+      "hash": "a73a9971b5b09547793d0fd9a93fb5a23bebeed8b6a8fe55274af8fe869120e7",
+      "state": "confirmed",
+      "caseId": null,
+      "programId": 15
     },
     {
       "label": "File case",
-      "hash": "8aba47b5869196c7cb5baef557b156ff2eae9342044ed45bf8181d1e2c545768",
-      "status": "SUCCESS",
-      "at": 1797764001167
+      "hash": "30d70dd1a09e7b879abaff7c534c688b5baf0dcf9a279636e7267e3837f5b337",
+      "state": "confirmed",
+      "caseId": null,
+      "programId": 15
     },
     {
-      "label": "Drain clone",
-      "hash": "e26e7966592e26608ba5a78bcded6fc98ba16a07671a6fd2010f52fed36feab9",
-      "status": "SUCCESS",
-      "at": 1797763981976
+      "label": "Drain vulnerable vault",
+      "hash": "4377bd1efeec392e7a7489c05e2f9241a4fa616a359199c4dfc603c1aa159018",
+      "state": "confirmed",
+      "caseId": null,
+      "programId": null
     },
     {
-      "label": "Refill arena clone",
-      "hash": "bcb56bb50ccc5efb51ffc4eb3cb92a92bcd75b2463f1b3beed18d0fb2f176c72",
-      "status": "SUCCESS",
-      "at": 1797763965845
+      "label": "Refill vulnerable vault",
+      "hash": "b4bace440d0f106a88848a6e4f5ee6b7f500df83796a2eec2f04a78f7a796810",
+      "state": "confirmed",
+      "caseId": null,
+      "programId": null
     },
     {
-      "label": "Fund pool",
-      "hash": "e9a28866392eb6d4c13b2e1572ede3e9cb51aa02f6282e4ae286ab43e8347d56",
-      "status": "SUCCESS",
-      "at": 1797763946267
+      "label": "Fund program #15",
+      "hash": "44a1db8f59b6d327cbc3aa71560e20ff363cec6e06aada8932f7ca02f50bede6",
+      "state": "confirmed",
+      "caseId": null,
+      "programId": 15
+    },
+    {
+      "label": "Fund program pool",
+      "hash": "1e4d7efe34bbeac20b8cf44fc38022dd434f317841a7820dd6cee91f44a5986b",
+      "state": "confirmed",
+      "caseId": null,
+      "programId": 15
     },
     {
       "label": "Create program",
-      "hash": "231355c7181bf330c7a1881a98cd40d62b24429e420b6542825fa9c734e18c4c",
-      "status": "SUCCESS",
-      "at": 1797763941158
+      "hash": "22d09e254d8dc3a3b5aeed12f7cee23040ab1bd28861351c7edc586596e4d390",
+      "state": "confirmed",
+      "caseId": null,
+      "programId": null
     }
-  ],
-  "activeRole": "researcher",
-  "programId": 8,
-  "drain": {
-    "tx": "e26e7966592e26608ba5a78bcded6fc98ba16a07671a6fd2010f52fed36feab9",
-    "amount": "1000000000",
-    "before": "1000000000",
-    "after": "0",
-    "proofHash": "68bd554c63bd2274f325d245b690fea05cf8a13c81875e6c4449c4a1240e7af1"
-  },
-  "reportHash": "711e1347a56921651ed5f9d51748a6d51e1c5fd621c7f460f4d2c114d5bd4164",
-  "caseId": 15,
-  "dupCaseId": 16,
-  "patchReplay": {
-    "simError": "Authorization rejected: missing caller signature.",
-    "failTx": "5193ba6d9cbbfc176d78bac1293a2624d26d0e423e1a2830e119bda1e04e9a3d",
-    "balanceAfter": "2250000000"
-  },
-  "spamCaseId": 17
+  ]
 }
