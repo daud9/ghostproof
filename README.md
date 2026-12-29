@@ -73,11 +73,11 @@ from the contract. It is not stored on chain as a score.
   count are shown beside the score so the number can be checked, not
   just trusted.
 
-## Platform upgrade in progress
+## Platform upgrade, live
 
-On the `upgrade/platform-complete` branch, not yet the live demo. Only
-work actually being built is listed here, and the live demo link below
-still serves the previous build until a merge and deploy are approved:
+Merged and deployed Dec 26, 2026 at https://ghostproof-arena.vercel.app.
+Tests: frontend 73/73, contract 25/25, MCP 29/29, browser QA 76/76.
+Program 15, case 26, 23 confirmed testnet transactions, 1 failed patch replay as required:
 
 - Encrypted demo wallet storage with lock, replacing plaintext role
   keys, plus Freighter connect with testnet network check and signing
@@ -192,7 +192,7 @@ Programs: main program 1 (1 hour windows), short deadline program 2 (20 second w
 | 14 spam vote | gp-aud1 confirms spam | [a22ee8fa816a...](https://stellar.expert/explorer/testnet/tx/a22ee8fa816ac54999ce18f5194b398bd1fba607c44301ce512c08ca937fe2a7) |
 | 14 spam vote | gp-aud2 confirms spam | [b6d81878fadc...](https://stellar.expert/explorer/testnet/tx/b6d81878fadc16e48fca7bdcba117152eafd9f9cc220ba082b4a9f08b1393369) |
 
-Live demo: https://ghostproof-arena.vercel.app (Stellar testnet, demo funds have no real value). Repository: https://github.com/daud9/ghostproof. Local run: `./run.sh`. Demo video: not yet recorded, script in `docs/DEMO_SCRIPT.md`.
+Live demo: https://ghostproof-arena.vercel.app (Stellar testnet, demo funds have no real value). Repository: https://github.com/daud9/ghostproof. Local run: `./run.sh`. Demo video: 2 minute captioned demo built Dec 29, 2026, script in `docs/DEMO_SCRIPT.md`.
 
 ## Live app flow proof, Dec 20
 
@@ -237,7 +237,7 @@ Reproduce: `cd frontend && npm run qa`.
 - The contract is unchanged by the platform upgrade. It has no report pointer, program name, or metadata field, and tiers, bond, and deadline windows cannot be edited after program creation. Program management works within those limits.
 - Patch replay in the app runs an enforce-mode RPC simulation, then submits the attack signed by the researcher. It fails on chain for missing caller authorization and the failed transaction hash is shown. The seeded CLI proof chain rejected the same attack in simulation before submission, so that historical row carries no hash.
 - The patched vault deploy transaction hash was not recorded. Its contract page is linked instead, and `contracts/DEPLOYMENTS.md` records the WASM hash prefix.
-- Judge program windows are short by design (90 second acknowledgement) so silence and escalation happen in one sitting. Deadlines, countdowns and balances are live chain values. In the live demo, role wallet keys live in browser local storage, testnet only; the upgrade branch replaces that with encrypted demo wallet storage and Freighter signing, and neither is live until merged and deployed.
+- Judge program windows are short by design (90 second acknowledgement) so silence and escalation happen in one sitting. Deadlines, countdowns and balances are live chain values. In the live demo, role wallet keys live in browser local storage, testnet only; encrypted demo wallet storage and Freighter signing are live in the Dec 26 upgrade.
 - Cut by design: ZK exploit proof, anonymity relayer, token, chat, AI triage, multi-chain, legal arbitration, KYC flow.
 
 ## Demo in 2 minutes
@@ -255,4 +255,4 @@ Stellar Hacks Full Orbit, open theme, no tracks. Scores: Working product 30, Inn
 
 ## Status
 
-Built during Stellar Hacks Full Orbit, December 2026. Contracts are deployed on Stellar testnet with the seeded proof chain above. Remaining before submission: demo video and team fields in `docs/DORAHACKS_DRAFT.md`.
+Built during Stellar Hacks Full Orbit, December 2026. Contracts are deployed on Stellar testnet with the seeded proof chain above. Finalized by Daud Dec 29, 2026. Demo video built. DoraHacks submission pending final approval.
